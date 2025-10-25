@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "John Smith",
+    "email": "john.smith@email.com",
+    "destination": "Paris",
+    "experience": "Absolutely magnificent city with amazing architecture and culture. The Eiffel Tower was breathtaking.",
+    "rating": 5,
+    "date": "2025-01-15",
+    "visited": true
+  },
+  {
+    "id": 2,
+    "name": "Sarah Johnson",
+    "email": "sarah.johnson@email.com",
+    "destination": "Tokyo",
+    "experience": "An incredible blend of traditional and modern. The food was exceptional and the people were very friendly.",
+    "rating": 5,
+    "date": "2025-01-20",
+    "visited": true
+  },
+  {
+    "id": 3,
+    "name": "Michael Chen",
+    "email": "michael.chen@email.com",
+    "destination": "New York",
+    "experience": "The city that never sleeps lives up to its reputation. Times Square, Central Park, and Broadway were amazing.",
+    "rating": 4,
+    "date": "2025-02-01",
+    "visited": true
+  },
+  {
+    "id": 4,
+    "name": "Emma Wilson",
+    "email": "emma.wilson@email.com",
+    "destination": "Barcelona",
+    "experience": "Gaudí's architecture is mind-blowing. The beaches were beautiful and the nightlife was fantastic.",
+    "rating": 5,
+    "date": "2025-02-10",
+    "visited": false
+  },
+  {
+    "id": 5,
+    "name": "David Brown",
+    "email": "david.brown@email.com",
+    "destination": "Amsterdam",
+    "experience": "Charming canals, great museums, and excellent cycling infrastructure. A very bike-friendly city.",
+    "rating": 4,
+    "date": "2025-02-15",
+    "visited": true
+  }
+]

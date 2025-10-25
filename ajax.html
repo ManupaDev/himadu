@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Hub - Advanced AJAX Features</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Travel Hub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="ajax.html">Records</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="py-5 bg-light">
+        <div class="container">
+            <h1 class="mb-4 text-center">Travel Experience Database</h1>
+
+            <!-- Navigation Tabs -->
+            <ul class="nav nav-tabs mb-4" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="all-records-tab" data-bs-toggle="tab" data-bs-target="#all-records" type="button" role="tab">
+                        All Records
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="add-record-tab" data-bs-toggle="tab" data-bs-target="#add-record" type="button" role="tab">
+                        Add New Record
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="search-record-tab" data-bs-toggle="tab" data-bs-target="#search-record" type="button" role="tab">
+                        Search Record
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- All Records Tab -->
+                <div class="tab-pane fade show active" id="all-records" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">All Travel Experience Records</h5>
+                        </div>
+                        <div class="card-body">
+                            <button class="btn btn-primary mb-3" onclick="loadAllRecords()">
+                                <span id="load-btn-text">Load Records</span>
+                                <span id="load-spinner" class="spinner-border spinner-border-sm ms-2" role="status" aria-hidden="true" style="display:none;"></span>
+                            </button>
+                            <div id="records-container" class="table-responsive">
+                                <p class="text-muted">Click the button above to load all records.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Record Tab -->
+                <div class="tab-pane fade" id="add-record" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">Add New Travel Experience Record</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="addRecordForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="addName" class="form-label">Full Name *</label>
+                                        <input type="text" class="form-control" id="addName" name="name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="addEmail" class="form-label">Email Address *</label>
+                                        <input type="email" class="form-control" id="addEmail" name="email" required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="addDestination" class="form-label">Destination *</label>
+                                    <input type="text" class="form-control" id="addDestination" name="destination" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="addExperience" class="form-label">Your Experience *</label>
+                                    <textarea class="form-control" id="addExperience" name="experience" rows="5" required></textarea>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="addRating" class="form-label">Rating (1-5)</label>
+                                        <select class="form-select" id="addRating" name="rating">
+                                            <option value="0">Not rated</option>
+                                            <option value="1">1 - Poor</option>
+                                            <option value="2">2 - Fair</option>
+                                            <option value="3">3 - Good</option>
+                                            <option value="4">4 - Very Good</option>
+                                            <option value="5">5 - Excellent</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="addVisited" class="form-label">Have you visited?</label>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="addVisited" name="visited">
+                                            <label class="form-check-label" for="addVisited">Yes, I've visited this destination</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="addResponseMessage"></div>
+
+                                <button type="submit" class="btn btn-success btn-lg w-100">
+                                    <span id="submit-btn-text">Submit Record</span>
+                                    <span id="submit-spinner" class="spinner-border spinner-border-sm ms-2" role="status" aria-hidden="true" style="display:none;"></span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Record Tab -->
+                <div class="tab-pane fade" id="search-record" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0">Search for a Specific Record</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-group mb-3">
+                                <input type="number" class="form-control" id="searchId" placeholder="Enter Record ID (1-5)" min="1">
+                                <button class="btn btn-info" type="button" onclick="searchRecord()">
+                                    <span id="search-btn-text">Search</span>
+                                    <span id="search-spinner" class="spinner-border spinner-border-sm ms-2" role="status" aria-hidden="true" style="display:none;"></span>
+                                </button>
+                            </div>
+                            <div id="searchResponseMessage"></div>
+                            <div id="searchRecordContainer"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 Travel Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="ajax-script.js"></script>
+</body>
+</html>
