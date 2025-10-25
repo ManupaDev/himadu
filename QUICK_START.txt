@@ -1,0 +1,145 @@
+================================================================================
+                    TRAVEL HUB - QUICK START GUIDE
+================================================================================
+
+                        3 STEPS TO GET RUNNING
+                         (Takes 2 minutes)
+
+================================================================================
+
+STEP 1: OPEN TERMINAL / COMMAND PROMPT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Windows:
+  1. Press Windows key + R
+  2. Type: cmd
+  3. Click OK
+
+Mac/Linux:
+  1. Open Spotlight (Cmd + Space)
+  2. Type: terminal
+  3. Press Enter
+
+================================================================================
+
+STEP 2: NAVIGATE TO PROJECT & START SERVER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Copy and paste this command:
+
+  cd d:\research-development\Development\Repositories\himadu
+  php -S localhost:8000
+
+Expected result:
+  "Development Server started at http://localhost:8000"
+
+Keep this window OPEN!
+
+================================================================================
+
+STEP 3: OPEN IN BROWSER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Open your browser and go to:
+
+  http://localhost:8000/index.html
+
+You should see the Travel Hub website!
+
+================================================================================
+
+EXPLORE THE FEATURES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Main Website (index.html):
+  ✓ Scroll to see animations
+  ✓ Hover over buttons
+  ✓ Click buttons to see effects
+  ✓ Try the contact form
+  ✓ Resize browser for mobile view
+
+AJAX Records Page (ajax.html):
+  Go to: http://localhost:8000/ajax.html
+  ✓ Click "Load Records" to see travel data
+  ✓ Click on table rows to expand details
+  ✓ Add new records using the form
+  ✓ Search for records by ID
+
+================================================================================
+
+TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Problem: "Command 'php' not found"
+  → PHP is not installed
+  → Install PHP from: https://www.php.net/downloads
+
+Problem: "Can't connect to localhost:8000"
+  → Make sure the terminal window is still open
+  → Make sure it says "Development Server started"
+  → Try again in a few seconds
+
+Problem: "AJAX doesn't work / Records won't load"
+  → PHP server must be running (see Step 2)
+  → Make sure you're using http:// not file://
+  → Press F12 to open console and check for errors
+
+Problem: "Page looks broken"
+  → Press Ctrl+Shift+R (Windows) or Cmd+Shift+R (Mac) to refresh
+  → Check you're at http://localhost:8000/index.html
+
+================================================================================
+
+STOP THE SERVER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+When done, press:  Ctrl+C  in the terminal window
+
+================================================================================
+
+NEED MORE HELP?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Read the documentation files:
+  • README.MD      - Complete feature documentation
+  • INSTALL.md     - Detailed installation guide
+  • This file      - Quick reference
+
+================================================================================
+
+WHAT YOU GET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Responsive Bootstrap website
+✓ JavaScript animations and effects
+✓ AJAX data management system
+✓ JSON database
+✓ PHP backend API
+✓ Real-time record management
+✓ Mobile-friendly interface
+
+================================================================================
+
+QUICK COMMANDS REFERENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Check PHP version:              php --version
+Start server:                   php -S localhost:8000
+Stop server:                    Ctrl+C
+Main website:                   http://localhost:8000/index.html
+AJAX page:                      http://localhost:8000/ajax.html
+Open developer tools:           F12
+Check file structure:           ls (Mac/Linux) or dir (Windows)
+
+================================================================================
+
+DONE!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+You're all set! Start exploring the Travel Hub website.
+
+Questions? Check README.MD or INSTALL.md
+
+Updated: October 25, 2025
+
+================================================================================
